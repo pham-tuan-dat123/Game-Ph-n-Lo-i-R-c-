@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Phân Loại Rác - 10 ô</title>
+    
+    <!-- Liên kết đến file CSS để trang trí -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Phân Loại Rác</h1>
+    <div id="header">
+        <div>Điểm: <span id="score">0</span></div>
+        <div>Còn lại: <span id="remaining">10</span>/10</div>
+    </div>
+
+    <!-- Khu vực chứa 10 món rác -->
+    <div id="trash-container">
+        <!-- Rác sẽ được JS sinh ra tại đây -->
+    </div>
+
+    <!-- Các thùng rác -->
+    <div id="bins-container">
+        <!-- Thùng Hữu cơ -->
+        <div class="bin organic" ondrop="drop(event, 'organic')" ondragover="allowDrop(event)">
+        </div>
+        
+        <!-- Thùng Vô cơ -->
+        <div class="bin inorganic" ondrop="drop(event, 'inorganic')" ondragover="allowDrop(event)">
+        </div>
+    </div>
+
+    <!-- Màn hình kết thúc -->
+    <div id="game-over-modal">
+        <h2>HOÀN THÀNH!</h2>
+        <div id="final-score-text">Tổng điểm của bạn: <span id="final-score">0</span></div>
+        <button id="restart-btn" onclick="initGame()">🔄 Chơi lại</button>
+    </div>
+
+    <!-- Liên kết đến file JS để xử lý logic -->
+    <script src="script.js"></script>
+</body>
+</html>

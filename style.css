@@ -1,0 +1,197 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e0f7fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+h1 {
+    color: #00695c;
+    margin: 10px 0;
+}
+
+#header {
+    display: flex;
+    gap: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Khu vực chứa 10 ô rác */
+#trash-container {
+    width: 80%;
+    max-width: 600px;
+    min-height: 150px;
+    background-color: #ffffff;
+    border: 3px dashed #b2dfdb;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.trash-item {
+    font-size: 50px;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    background-color: #fafafa;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s, opacity 0.3s;
+    user-select: none;
+}
+
+.trash-item:hover {
+    transform: scale(1.1);
+    background-color: #f0f0f0;
+}
+
+.trash-item:active {
+    cursor: grabbing;
+}
+
+/* Thêm vào cuối file style.css */
+.trash-img {
+    width: 80%;       /* Ảnh chiếm 80% ô tròn */
+    height: 80%;
+    object-fit: contain; /* Giữ nguyên tỷ lệ ảnh */
+    pointer-events: none; /* Quan trọng: Giúp chuột không bị kẹt vào ảnh khi kéo */
+}
+
+
+/* Khu vực thùng rác */
+#bins-container {
+    display: flex;
+    gap: 60px;
+    margin-top: auto;
+    margin-bottom: 50px;
+}
+
+/* Sửa lại class .bin chung để bỏ màu và viền mặc định */
+.bin {
+    width: 160px;
+    height: 220px;
+    /* Xóa border-radius vì ảnh đã có hình dáng rồi */
+    /* border-radius: 10px 10px 5px 5px; -> Bỏ dòng này */
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Căn giữa nội dung vào giữa thùng */
+    padding-bottom: 20px;
+    
+    font-weight: bold;
+    color: white; /* Màu chữ */
+    text-shadow: 2px 2px 4px #000000; /* Thêm bóng chữ để dễ đọc trên nền ảnh */
+    font-size: 22px;
+    position: relative;
+    transition: transform 0.2s;
+    
+    /* Thiết lập cho ảnh nền */
+    background-size: contain; /* Ảnh sẽ co giãn vừa khung */
+    background-repeat: no-repeat;
+    background-position: center bottom;
+}
+
+.bin:hover {
+    transform: scale(1.05);
+}
+
+/* --- THÙNG HỮU CƠ (Dùng ảnh bạn gửi) --- */
+.bin.organic {
+    /* Xóa màu nền cũ */
+    background-color: transparent; 
+    border: none;
+    box-shadow: none;
+
+    /* Chèn đường dẫn ảnh */
+    background-image: url('Thùng rác vô cơ.png');
+}
+
+/* --- THÙNG VÔ CƠ --- */
+/* Mẹo: Dùng bộ lọc màu (filter) để biến cái thùng xanh thành màu CAM 
+   mà không cần tìm ảnh mới */
+.bin.inorganic {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    
+    background-image: url('Thùng rác vô cơ.png'); /* Dùng chung ảnh thùng xanh */
+    filter: hue-rotate(280deg) saturate(3); /* Đổi màu ảnh sang cam/đỏ */
+}
+.bin-icon {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+/* Hiệu ứng điểm bay lên */
+.floating-score {
+    position: absolute;
+    font-size: 24px;
+    font-weight: bold;
+    animation: floatUp 1s ease-out forwards;
+    pointer-events: none;
+    z-index: 50;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-50px); opacity: 0; }
+}
+
+/* Màn hình kết thúc game */
+#game-over-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 100;
+}
+
+#game-over-modal h2 {
+    font-size: 40px;
+    color: #FFD700;
+    margin-bottom: 10px;
+}
+
+#final-score-text {
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+#restart-btn {
+    padding: 15px 30px;
+    font-size: 20px;
+    background-color: #29b6f6;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-weight: bold;
+}
+
+#restart-btn:hover {
+    background-color: #0288d1;
+}
